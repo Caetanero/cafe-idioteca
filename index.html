@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Idioteca — Villa Ortúzar</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --ink: #1e1b18;
+      --muted: #6b625a;
+      --accent: #3b281e;
+      --accent-2: #8c583a;
+      --warm: #d99b52;
+      --ok: #1f6f43;
+      --warn: #9e2a2b;
+      --line: #e6dfd5;
+      --chip: #efe9df;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      background-image: radial-gradient(rgba(140, 88, 58, 0.06) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2d1e16 0%, var(--accent) 60%, #4b3225 100%);
+      color: #fff;
+      padding: 18px 18px 24px;
+      border-bottom: 4px solid var(--accent-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 155, 82, 0.18) 0%, transparent 70%);
+      right: -60px;
+      top: -70px;
+      pointer-events: none;
+    }
+
+    .topbar {
+      max-width: 980px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      font-size: 12px;
+      background: rgba(255,255,255,0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-admin {
+      background: #fff;
+      color: var(--accent);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-admin:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    .hero {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-logo {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      background: #fff8eb;
+      color: var(--accent);
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      border: 2px solid rgba(217, 155, 82, 0.55);
+      transition: transform 0.25s ease;
+    }
+
+    .hero:hover .brand-logo {
+      transform: rotate(-4deg) scale(1.04);
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      color: #e8dfd5;
+      font-size: 14px;
+    }
+
+    .promo-strip {
+      max-width: 980px;
+      margin: 14px auto 0;
+      background: #fff8eb;
+      border: 1px solid #ecd4a7;
+      color: #5c3d10;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 18px auto 40px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(140, 88, 58, 0.14);
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .cat-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 13px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease;
+    }
+
+    .item-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(217, 155, 82, 0.09), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .item-card:not(.paused):hover {
+      transform: translateY(-5px);
+      border-color: rgba(140, 88, 58, 0.45);
+      box-shadow: 0 14px 26px -10px rgba(59, 40, 30, 0.22);
+    }
+
+    .item-card:not(.paused):hover::before {
+      opacity: 1;
+    }
+
+    .item-card.paused {
+      opacity: 0.58;
+      background: #f3f1ed;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .item-art {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--chip);
+      color: var(--accent-2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.24s ease, background-color 0.24s ease, color 0.24s ease;
+    }
+
+    .item-card:not(.paused):hover .item-art {
+      transform: scale(1.1) rotate(-5deg);
+      background: #fff2dc;
+      color: var(--accent);
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .item-price {
+      font-weight: 800;
+      color: var(--accent-2);
+      white-space: nowrap;
+      background: #faf5ee;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .item-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 7px;
+      background: #fdecec;
+      color: var(--warn);
+    }
+
+    .add-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .add-btn:not(:disabled):hover {
+      background: var(--accent-2);
+    }
+
+    .add-btn:not(:disabled):active {
+      transform: scale(0.98);
+    }
+
+    .add-btn:disabled {
+      background: #b8b0a6;
+      cursor: not-allowed;
+    }
+
+    .cart-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      position: sticky;
+      top: 14px;
+      box-shadow: 0 8px 20px -14px rgba(0,0,0,0.18);
+    }
+
+    .cart-box h2 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .cart-empty {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 14px 0;
+    }
+
+    .cart-item {
+      border-bottom: 1px dashed var(--line);
+      padding: 9px 0;
+      font-size: 13px;
+    }
+
+    .cart-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .cart-item-extra {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 2px 0 6px;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--chip);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .field {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+    }
+
+    .field input, .field select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .totals {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .total-final {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .wa-btn {
+      margin-top: 12px;
+      width: 100%;
+      background: var(--ok);
+      color: #fff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: filter 0.16s ease, transform 0.14s ease;
+    }
+
+    .wa-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 18px;
+      border: 1px solid var(--line);
+    }
+
+    .modal h3 { margin-bottom: 10px; font-size: 17px; }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .opt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--chip);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-sec {
+      flex: 1;
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Admin panel */
+    .admin-panel {
+      max-width: 980px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: none;
+    }
+
+    .admin-panel.open { display: block; }
+
+    .admin-card {
+      background: #fff;
+      border: 2px solid var(--accent-2);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .admin-row input[type="number"] {
+      width: 95px;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    /* Footer con datos del local */
+    footer {
+      background: #241812;
+      color: #efe8df;
+      padding: 32px 18px 22px;
+      border-top: 4px solid var(--accent-2);
+    }
+
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+    }
+
+    .footer-col h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--warm);
+      margin-bottom: 10px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 13px;
+      color: #dfd5c8;
+      margin-bottom: 6px;
+      list-style: none;
+    }
+
+    .footer-col a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255,255,255,0.35);
+    }
+
+    .footer-col a:hover {
+      color: var(--warm);
+      border-bottom-color: var(--warm);
+    }
+
+    .social-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .social-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      color: #fff !important;
+      border: 1px solid rgba(255,255,255,0.16) !important;
+    }
+
+    .social-pill:hover {
+      background: var(--accent-2);
+    }
+
+    .footer-bottom {
+      max-width: 980px;
+      margin: 22px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: #b7aa9b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <span class="badge">Villa Ortúzar · Pedidos directos sin comisión</span>
+      <button class="btn-admin" id="toggleAdminBtn">Modo Encargado (Precios / Stock)</button>
+    </div>
+    <div class="hero">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 14h15v10a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6V14Z" fill="#f3e5d2"/>
+          <path d="M24 16h3a3.5 3.5 0 0 1 0 7h-3"/>
+          <path d="M13 9c0-1.5 1.5-2 1.5-3.5"/>
+          <path d="M18 9c0-1.5 1.5-2 1.5-3.5"/>
+          <path d="M25 29l6-2v8l-6 2v-8Z" fill="#fff"/>
+          <path d="M31 27l6 2v8l-6-2v-8Z" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Café Idioteca</h1>
+        <p>Café de especialidad, pastelería casera y almuerzos rápidos · Retiro o envío en el barrio</p>
+      </div>
+    </div>
+  </header>
+
+  <div style="padding: 0 16px;">
+    <div class="promo-strip">
+      <span><strong>10% OFF</strong> abonando en efectivo · Envío en Villa Ortúzar: <strong>$1.500</strong> (gratis desde $28.000)</span>
+      <span id="statusBanner" style="font-weight:700;">Abierto · Retiro en 15 min</span>
+    </div>
+  </div>
+
+  <!-- Panel Encargado para demo de optimización -->
+  <section class="admin-panel" id="adminPanel">
+    <div class="admin-card">
+      <h3>Panel Encargado — Ajustar precios y stock al instante</h3>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+        Muestra de optimización: cambiá un precio o pausá un producto sin stock y mirá cómo se actualiza la carta.
+      </p>
+      <div id="adminList"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div>
+      <div class="controls">
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar en la carta (ej. flat white, chipá, tostón, limonada)..." />
+        <div class="cats" id="catButtons"></div>
+      </div>
+      <div class="grid" id="menuGrid"></div>
+    </div>
+
+    <aside class="cart-box">
+      <h2>Tu pedido</h2>
+      <div id="cartItems" class="cart-empty">Todavía no agregaste nada.</div>
+
+      <div class="field">
+        <label for="deliveryType">Entrega</label>
+        <select id="deliveryType">
+          <option value="retiro">Retiro por el local ($0)</option>
+          <option value="envio">Envío en Villa Ortúzar ($1.500)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="paymentType">Medio de pago</label>
+        <select id="paymentType">
+          <option value="efectivo">Efectivo (10% OFF en subtotal)</option>
+          <option value="transferencia">Transferencia / Mercado Pago</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="customerName">Tu nombre (opcional)</label>
+        <input id="customerName" type="text" placeholder="Ej. Lucía" />
+      </div>
+
+      <div class="totals" id="totalsBox"></div>
+
+      <button class="wa-btn" id="sendWaBtn">Enviar pedido por WhatsApp</button>
+    </aside>
+  </main>
+
+  <!-- Modal de opciones al agregar -->
+  <div class="modal-backdrop" id="optionModal">
+    <div class="modal">
+      <h3 id="modalTitle">Producto</h3>
+      <p id="modalDesc" style="font-size:12.5px; color:var(--muted);"></p>
+
+      <div class="opt-list" id="modalExtras"></div>
+
+      <div class="field">
+        <label for="modalNote">Aclaración (ej. sin azúcar, bien caliente, sin TACC)</label>
+        <input id="modalNote" type="text" placeholder="Opcional..." />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-sec" id="cancelModalBtn">Cancelar</button>
+        <button class="add-btn" style="flex:1;" id="confirmModalBtn">Agregar al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Datos ficticios del local -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3>Ubicación y horarios</h3>
+        <p><strong>Café Idioteca</strong></p>
+        <p>Av. Elcano 4000, Villa Ortúzar, CABA</p>
+        <p>Mar a Vie: 8:00 a 20:00 hs</p>
+        <p>Sáb, Dom y Feriados: 9:00 a 20:30 hs</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Teléfonos y contacto</h3>
+        <ul>
+          <li>Mostrador: <a href="tel:+541145550192">+54 11 4555-0192</a></li>
+          <li>Pedidos WhatsApp: <a href="https://wa.me/549115550193" target="_blank" rel="noopener">+54 9 11 5550-0193</a></li>
+          <li>Eventos y consultas: <a href="mailto:hola@cafeidioteca.com.ar">hola@cafeidioteca.com.ar</a></li>
+          <li>Proveedores / RRHH: <a href="mailto:info@cafeidioteca.com.ar">info@cafeidioteca.com.ar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Redes y comunidad</h3>
+        <p>Seguinos para promos del día, horneadas y lecturas de café:</p>
+        <div class="social-pills">
+          <a class="social-pill" href="https://instagram.com/cafeidioteca.ba" target="_blank" rel="noopener">Instagram @cafeidioteca.ba</a>
+          <a class="social-pill" href="https://tiktok.com/@cafeidioteca" target="_blank" rel="noopener">TikTok @cafeidioteca</a>
+          <a class="social-pill" href="https://facebook.com/cafeidiotecaortuzar" target="_blank" rel="noopener">Facebook</a>
+          <a class="social-pill" href="https://maps.google.com/?q=Av.+Elcano+4000,+Buenos+Aires" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Café Idioteca · Villa Ortúzar, Buenos Aires</span>
+      <span>Sitio de muestra interactivo (datos de contacto ficticios)</span>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "549115550193";
+    const DELIVERY_FEE = 1500;
+    const FREE_DELIVERY_FROM = 28000;
+
+    const CATEGORIES = ["Todo", "Cafés y frío", "Panadería", "Salados", "Bebidas"];
+
+    const ART_ICONS = {
+      hotCup: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
+      icedCup: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.4 12.2a2 2 0 0 1-2 1.8H9.4a2 2 0 0 1-2-1.8L6 8Z"/><path d="M14 3l-2 5"/><path d="M9 13h6"/></svg>`,
+      pastry: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c0-4 4-7 9-7s9 3 9 7c0 2-2 3-4 3H7c-2 0-4-1-4-3Z"/><path d="M8 8.5C7 6.5 5.5 6 4 6.5"/><path d="M16 8.5c1-2 2.5-2.5 4-2"/></svg>`,
+      cookie: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="13" cy="15" r="1" fill="currentColor"/><circle cx="8.5" cy="14.5" r="0.8" fill="currentColor"/></svg>`,
+      plate: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M4 5v14"/><path d="M20 5v14"/></svg>`,
+      glass: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l-1.2 15a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 4Z"/><path d="M8 9h8"/><circle cx="15.5" cy="6.5" r="1.5"/></svg>`
+    };
+
+    const EXTRAS_BY_CAT = {
+      "Cafés y frío": [
+        { name: "Leche de almendras", price: 1300 },
+        { name: "Syrup (vainilla/caramelo)", price: 1800 },
+        { name: "Shot extra de espresso", price: 1500 }
+      ],
+      "Panadería": [
+        { name: "Manteca y mermelada aparte", price: 800 },
+        { name: "Calentar bien", price: 0 }
+      ],
+      "Salados": [
+        { name: "Palta extra", price: 2500 },
+        { name: "Huevo a la plancha", price: 1800 }
+      ],
+      "Bebidas": [
+        { name: "Con hielo", price: 0 },
+        { name: "Sin azúcar", price: 0 }
+      ]
+    };
+
+    let products = [
+      { id: 1, name: "Flat White", cat: "Cafés y frío", art: "hotCup", price: 5600, desc: "Doble espresso con microespuma sedosa.", available: true },
+      { id: 2, name: "Iced Latte", cat: "Cafés y frío", art: "icedCup", price: 5900, desc: "Espresso, leche fría y hielo.", available: true },
+      { id: 3, name: "Cold Brew", cat: "Cafés y frío", art: "icedCup", price: 6500, desc: "Extracción en frío de 16 horas, suave y refrescante.", available: true },
+      { id: 4, name: "Matcha Latte", cat: "Cafés y frío", art: "hotCup", price: 5500, desc: "Té verde ceremonial batido con leche.", available: true },
+      { id: 5, name: "Medialuna de manteca", cat: "Panadería", art: "pastry", price: 3500, desc: "Horneada en el día, tierna y dorada.", available: true },
+      { id: 6, name: "Croissant J&Q", cat: "Panadería", art: "pastry", price: 9800, desc: "Hojaldre mantecoso relleno con jamón y queso.", available: true },
+      { id: 7, name: "Chipá tibio (x4)", cat: "Panadería", art: "pastry", price: 7300, desc: "Queso estacionado, crocantes por fuera y suaves por dentro.", available: true },
+      { id: 8, name: "Cookie de chocolate", cat: "Panadería", art: "cookie", price: 7100, desc: "Bordes crocantes, centro tierno y chips de chocolate.", available: true },
+      { id: 9, name: "Tostón palta y huevo", cat: "Salados", art: "plate", price: 13800, desc: "Pan de masa madre, palta condimentada y huevo.", available: true },
+      { id: 10, name: "Tostado clásico J&Q", cat: "Salados", art: "plate", price: 12500, desc: "En pan de campo o molde, tostado al punto justo.", available: true },
+      { id: 11, name: "Ensalada de estación", cat: "Salados", art: "plate", price: 17500, desc: "Hojas verdes, vegetales asados, semillas y aderezo casero.", available: true },
+      { id: 12, name: "Limonada con menta", cat: "Bebidas", art: "glass", price: 6800, desc: "Jugo exprimido natural, menta fresca y hielo.", available: true },
+      { id: 13, name: "Jugo exprimido naranja", cat: "Bebidas", art: "glass", price: 6600, desc: "Exprimido en el momento.", available: true }
+    ];
+
+    let activeCat = "Todo";
+    let searchTerm = "";
+    let cart = [];
+    let pendingProduct = null;
+
+    const fmt = (n) => "$" + Number(n || 0).toLocaleString("es-AR");
+
+    function renderCategories() {
+      const wrap = document.getElementById("catButtons");
+      wrap.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCat = cat;
+          renderCategories();
+          renderMenu();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const filtered = products.filter((p) => {
+        const matchCat = activeCat === "Todo" || p.cat === activeCat;
+        const q = searchTerm.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = "";
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted); font-size:14px;">No encontramos productos con ese filtro.</p>`;
+        return;
+      }
+
+      filtered.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "item-card" + (!p.available ? " paused" : "");
+        card.innerHTML = `
+          <div>
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <div class="item-art" aria-hidden="true">${ART_ICONS[p.art] || ART_ICONS.hotCup}</div>
+                <div class="item-title">${p.name}</div>
+              </div>
+              <div class="item-price">${fmt(p.price)}</div>
+            </div>
+            <div class="item-desc">${p.desc}</div>
+            ${!p.available ? `<span class="status-tag">Sin stock hoy</span>` : ""}
+          </div>
+          <button class="add-btn" ${!p.available ? "disabled" : ""}>
+            ${p.available ? "Agregar" : "No disponible"}
+          </button>
+        `;
+        const btn = card.querySelector("button");
+        if (p.available) {
+          btn.onclick = () => openOptionModal(p);
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function openOptionModal(product) {
+      pendingProduct = product;
+      document.getElementById("modalTitle").textContent = `${product.name} · ${fmt(product.price)}`;
+      document.getElementById("modalDesc").textContent = product.desc;
+      document.getElementById("modalNote").value = "";
+
+      const extrasWrap = document.getElementById("modalExtras");
+      extrasWrap.innerHTML = "";
+      const extras = EXTRAS_BY_CAT[product.cat] || [];
+
+      extras.forEach((ex, idx) => {
+        const row = document.createElement("label");
+        row.className = "opt-row";
+        row.innerHTML = `
+          <span><input type="checkbox" data-idx="${idx}" /> ${ex.name}</span>
+          <strong>${ex.price > 0 ? "+" + fmt(ex.price) : "Gratis"}</strong>
+        `;
+        extrasWrap.appendChild(row);
+      });
+
+      document.getElementById("optionModal").classList.add("open");
+    }
+
+    function closeOptionModal() {
+      pendingProduct = null;
+      document.getElementById("optionModal").classList.remove("open");
+    }
+
+    document.getElementById("cancelModalBtn").onclick = closeOptionModal;
+
+    document.getElementById("confirmModalBtn").onclick = () => {
+      if (!pendingProduct) return;
+      const extras = EXTRAS_BY_CAT[pendingProduct.cat] || [];
+      const checked = [...document.querySelectorAll("#modalExtras input:checked")].map(
+        (el) => extras[Number(el.dataset.idx)]
+      );
+      const note = document.getElementById("modalNote").value.trim();
+      const extrasTotal = checked.reduce((acc, e) => acc + e.price, 0);
+      const unitPrice = pendingProduct.price + extrasTotal;
+
+      cart.push({
+        uid: Date.now() + Math.random(),
+        productId: pendingProduct.id,
+        name: pendingProduct.name,
+        unitPrice,
+        qty: 1,
+        extras: checked.map((e) => e.name),
+        note
+      });
+
+      closeOptionModal();
+      renderCart();
+    };
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      const totalsBox = document.getElementById("totalsBox");
+
+      if (!cart.length) {
+        box.className = "cart-empty";
+        box.textContent = "Todavía no agregaste nada.";
+        totalsBox.innerHTML = "";
+        return;
+      }
+
+      box.className = "";
+      box.innerHTML = "";
+
+      cart.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        const details = [
+          ...item.extras,
+          item.note ? `Nota: "${item.note}"` : ""
+        ].filter(Boolean).join(" · ");
+
+        div.innerHTML = `
+          <div class="cart-item-head">
+            <span>${item.name}</span>
+            <span>${fmt(item.unitPrice * item.qty)}</span>
+          </div>
+          ${details ? `<div class="cart-item-extra">${details}</div>` : ""}
+          <div class="qty-row">
+            <button class="qty-btn" data-action="dec">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" data-action="inc">+</button>
+          </div>
+        `;
+
+        div.querySelector('[data-action="dec"]').onclick = () => {
+          item.qty -= 1;
+          if (item.qty <= 0) cart = cart.filter((c) => c.uid !== item.uid);
+          renderCart();
+        };
+        div.querySelector('[data-action="inc"]').onclick = () => {
+          item.qty += 1;
+          renderCart();
+        };
+
+        box.appendChild(div);
+      });
+
+      const subtotal = cart.reduce((acc, i) => acc + i.unitPrice * i.qty, 0);
+      const paymentType = document.getElementById("paymentType").value;
+      const deliveryType = document.getElementById("deliveryType").value;
+
+      const discount = paymentType === "efectivo" ? Math.round(subtotal * 0.1) : 0;
+      const afterDiscount = subtotal - discount;
+
+      let shipping = 0;
+      if (deliveryType === "envio") {
+        shipping = subtotal >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE;
+      }
+
+      const finalTotal = afterDiscount + shipping;
+
+      totalsBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+        ${discount > 0 ? `<div style="display:flex; justify-content:space-between; color:var(--ok);"><span>10% OFF efectivo</span><span>-${fmt(discount)}</span></div>` : ""}
+        <div style="display:flex; justify-content:space-between;"><span>Envío</span><span>${deliveryType === "retiro" ? "Retiro local" : (shipping === 0 ? "Gratis" : fmt(shipping))}</span></div>
+        <div class="total-final"><span>Total</span><span>${fmt(finalTotal)}</span></div>
+      `;
+    }
+
+    document.getElementById("deliveryType").onchange = renderCart;
+    document.getElementById("paymentType").onchange = renderCart;
+    document.getElementById("searchInput").oninput = (e) => {
+      searchTerm = e.target.value;
+      renderMenu();
+    };
+
+    document.getElementById("sendWaBtn").onclick = () => {
+      if (!cart.length) {
+        alert("Agregá al menos un producto antes de armar el pedido.");
+        return;
+      }
+      const name = document.getElementById("customerName").value.trim();
+      const deliveryType = document.getElementById("deliveryType").value === "retiro" ? "Retiro en local" : "Envío en Villa Ortúzar";
+      const paymentType = document.getElementById("paymentType").value === "efectivo" ? "Efectivo (10% OFF)" : "Transferencia";
+
+      const subtotal = cart.reduce((acc, i) => acc + i.unitPrice * i.qty, 0);
+      const discount = paymentType.startsWith("Efectivo") ? Math.round(subtotal * 0.1) : 0;
+      const shipping = deliveryType.startsWith("Envío") ? (subtotal >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE) : 0;
+      const total = subtotal - discount + shipping;
+
+      const lines = cart.map((i) => {
+        const extraTxt = i.extras.length ? ` [${i.extras.join(", ")}]` : "";
+        const noteTxt = i.note ? ` (${i.note})` : "";
+        return `• ${i.qty}x ${i.name}${extraTxt}${noteTxt} — ${fmt(i.unitPrice * i.qty)}`;
+      });
+
+      const msg = [
+        `Hola *Café Idioteca*! Nuevo pedido web:`,
+        name ? `Cliente: ${name}` : null,
+        ...lines,
+        `Entrega: ${deliveryType}`,
+        `Pago: ${paymentType}`,
+        `Total estimado: *${fmt(total)}*`
+      ].filter(Boolean).join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    };
+
+    // Modo Encargado
+    document.getElementById("toggleAdminBtn").onclick = () => {
+      const panel = document.getElementById("adminPanel");
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) renderAdmin();
+    };
+
+    function renderAdmin() {
+      const list = document.getElementById("adminList");
+      list.innerHTML = "";
+      products.forEach((p) => {
+        const row = document.createElement("div");
+        row.className = "admin-row";
+        row.innerHTML = `
+          <div><strong>${p.name}</strong> <span style="color:var(--muted);">(${p.cat})</span></div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label>Precio $: <input type="number" step="100" value="${p.price}" /></label>
+            <button class="btn-sec" style="padding:5px 10px;">${p.available ? "Pausar" : "Activar"}</button>
+          </div>
+        `;
+        const priceInput = row.querySelector("input");
+        priceInput.onchange = () => {
+          const val = Number(priceInput.value);
+          if (val > 0) {
+            p.price = val;
+            renderMenu();
+          }
+        };
+        const toggleBtn = row.querySelector("button");
+        toggleBtn.onclick = () => {
+          p.available = !p.available;
+          renderMenu();
+          renderAdmin();
+        };
+        list.appendChild(row);
+      });
+    }
+
+    renderCategories();
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
